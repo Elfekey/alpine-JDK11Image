@@ -1,5 +1,12 @@
-FROM alpine:3.19
-RUN apk add --no-cache openjdk11
-ENV JAVA_HOME=/usr/lib/jvm/java-11-openjdk
-ENV PATH="$JAVA_HOME/bin:$PATH"
-CMD ["java", "-version"]
+FROM eclipse-temurin:21-jdk-alpine
+
+# Install Python 3 and pip
+RUN apk add --no-cache python3 py3-pip
+
+# Make python command available
+RUN ln -sf python3 /usr/bin/python
+
+# Verify installations
+RUN java -version && python3 --version
+
+WORKDIR /app
